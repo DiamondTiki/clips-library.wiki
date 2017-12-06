@@ -1,7 +1,6 @@
 There are several differences between Chrome and Firefox's implementation of JavaScript APIs for extensions. Check with this page and consider the differences between Chrome and Firefox before porting functionality between the master (Firefox) and the Chrome branch.
 
 For incompatibilities in the current code see:
-
 [Specific Clips Library Chrome incompatibilities](https://github.com/DiamondTiki/clips-library/wiki/Specific-Clips-Library-Chrome-incompatibilities)
 
 # List of source material for this article
