@@ -1,6 +1,8 @@
 # Current Chrome-incompatible programming
 The following elements of the Clips Library extension are not compatible with Chrome.
 
+For general information on the differences between Chrome and Firefox see: [General Chrome incompatibilities](https://github.com/DiamondTiki/clips-library/wiki/General-Chrome-incompatibilities)
+
 All incompatibilities stemming from the fact that Firefox APIs are promise-based and Chrome ones are call-back based may be resolved using Mozilla's polyfill developed for that purpose
 
 ## Namespace
