@@ -3,7 +3,7 @@ The following elements of the Clips Library extension are not compatible with Ch
 
 For general information on the differences between Chrome and Firefox see: [General Chrome incompatibilities](https://github.com/DiamondTiki/clips-library/wiki/General-Chrome-incompatibilities)
 
-All incompatibilities stemming from the fact that Firefox APIs are promise-based and Chrome ones are call-back based may be resolved using Mozilla's polyfill developed for that purpose
+All incompatibilities stemming from the fact that Firefox APIs are promise-based and Chrome ones are callback based may be resolved using Mozilla's polyfill developed for that purpose. Otherwise messaging and storage interactions need to be re-written with callbacks.
 
 ## Namespace
 The extension uses the "browser.\*" namespace. Chrome compatibility may be achieved by either changing line 1 of background.js from `var api = browser;` to `var api = chrome;` or using Mozilla's polyfill. ([GitHub](https://github.com/mozilla/webextension-polyfill))
@@ -11,10 +11,10 @@ The extension uses the "browser.\*" namespace. Chrome compatibility may be achie
 ## background.js 
 
 ### event listeners
-The context menu and runtime listeners currently use sendResponse. They should be converted to async respond using Promises. Chrome compatibility would be achieved using the Mozilla's polyfill or by rewriting the listeners to use callbacks instead
+The context menu and runtime listeners currently use `sendResponse`. They should be converted to async respond using Promises. sendResponse works kind of like a callback, but not sufficiently for it to work on Chrome.
 
 ### `storage` API
-Firefox's storage API uses promises, while Chrome's uses callbacks. Chrome compatibility would be achieved using the Mozilla's polyfill or by rewriting the change listeners and options setters to use callbacks instead.
+Firefox's storage API uses promises, while Chrome's uses callbacks.
 
 
 ### `clipboard` API
