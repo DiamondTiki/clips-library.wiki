@@ -36,7 +36,7 @@ The `runtime` message listener also uses sendResponse. It should be re-written t
 ### `window.wrappedJSObject`
 The text getter function uses `window.wrappedJSObject` to access the CodeMirror editor instance in the XML Editor case. `window.wrappedJSObject` is not available in Chrome. 
 
-For maximum Chrome compatibility, the script should be written to inject a page script into the XML Editor page, have the page script access window.decipher.\__editor\__ and message it to the content script ([MDN Article](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts#Communicating_with_the_web_page))
+For maximum Chrome compatibility, the script should be written to inject a page script into the XML Editor page, have the page script access `window.decipher.__editor__` and message it to the content script ([MDN Article](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts#Communicating_with_the_web_page))
 
 ## options.js
 Getting and setting options is promise-based in Firefox.
