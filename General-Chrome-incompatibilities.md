@@ -125,6 +125,6 @@ The following APIs are specific to Firefox and not supported in Chrome
 * `contextualIdentities`
 * `find`
 * `pkcs11`
-* `proxy`
+* `proxy` (Chrome has its own `proxy` API)
 * `sidebarAction`
 * `theme`
