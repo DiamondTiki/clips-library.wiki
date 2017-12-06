@@ -5,7 +5,7 @@ There are several differences between Chrome and Firefox's implementation of Jav
 * [Browser support for MDN APIs](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Browser_support_for_JavaScript_APIs) ([archive.org](https://web.archive.org/web/*/https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Browser_support_for_JavaScript_APIs))
 * [manifest.json browser support](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json) ([archive.org](https://web.archive.org/web/*/https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json))
 
-# General differences
+# General API differences
 ## Namespace
 Chrome uses the "chrome.\*" namespace for Javascript APIs. Firefox uses the "browser.\*" namespace, but currently also provides the "chrome.\*" namespace for _partial_ compatibility. 
 
@@ -40,7 +40,19 @@ Fires multiple times for a single focus change on Firefox.
 
 ## Minor differences
 ### Injected CSS URLs
-URLs in injected CSS files are resolved absolutely in Firefox, relatively to the CSS file in Chrome. Absolute extension URLs must be used to avoid issues.
+* URLs in injected CSS files are resolved absolutely in Firefox, relatively to the CSS file in Chrome. 
+* `web_accessible_resources` resources in Firefox use a randomized UUID and not the extension ID
+* Requests in content scripts are relative to the extension in Firefox, the content page in Chrome
+* There are differences in native messaging between brosers.
 
-This is not used in our extension. The only css files packed by our extension belong to jQuery UI, are not injected and appear to work fine with relative URLS.
+None of these are currently used in our extension.
 
+# manifest.json differences
+Chrome does not support the following manifest.json keys:
+* `applications`
+* `developer`
+* `protocol_handlers`
+* `sidebar_action`
+
+Chrome differences in keys implementation
+* `background` - the "persistent" key is required. Since Firefox does not support event pages, "persistent" should be present with a value of `true`
