@@ -42,7 +42,7 @@ These are not used in our extension.
 
 Chrome requires absolute extension URLs for these. To avoid the issue, absolute extension URLs must be used in Firefox as well. 
 
-`tabs.insertCSS()` may be used in this extension in the future to style the XML Editor for a "dark mode" implementation. `tabs.executeScript()` may be used for a re-implementation of window.decipher.__editor__ access via an injected page script and messaging, rather than the Firefox-only [wrappedJSObject](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts#Accessing_page_script_objects_from_content_scripts).
+`tabs.insertCSS()` may be used in this extension in the future to style the XML Editor for a "dark mode" implementation. `tabs.executeScript()` may be used for a re-implementation of `window.decipher.__editor__` access via an injected page script and messaging, rather than the Firefox-only [wrappedJSObject](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts#Accessing_page_script_objects_from_content_scripts).
 
 ### `webRequest`
 This is not used in our extension.
