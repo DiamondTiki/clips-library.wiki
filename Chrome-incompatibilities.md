@@ -12,6 +12,40 @@ Firefox's "chrome.\*" namespace APIs seek to emulate Chrome's implementation. Th
 
 Mozilla has developed a polyfill for using the "browser.*" namespace in extensions running in Chrome ([GitHub](https://github.com/mozilla/webextension-polyfill)), but it has issues and doesn't add Firefox-exclusive functionality to Chrome extensions.
 
+# manifest.json differences
+Chrome does not support the following manifest.json keys:
+* `applications`
+* `developer`
+* `protocol_handlers`
+* `sidebar_action`
+
+Chrome differences in keys implementation
+* `background` - the "persistent" key is required. 
+* `version` - Chrome-compatible version formatting must be used - integers between 0 and 65535, both inclusive, separated by periods.
+
+# Current Chrome-incompatible programming
+The following elements of the Clips Library extension are not compatible with Chrome
+
+## Namespace
+The extension uses the "browser.\*" namespace. Chrome compatibility may be achieved by either changing line 1 of background.js from `var api = browser;` to `var api = chrome;` or using Mozilla's polyfill.
+
+## background.js event listeners
+The context menu and runtime listeners currently use sendResponse. They should be converted to async respond using Promises. Chrome compatibility would be achieved using the Mozilla's polyfill or by rewriting the listeners to use callbacks instead
+
+## `storage` API
+Firefox's storage API uses promises, while Chrome's uses callbacks. Chrome compatibility would be achieved using the Mozilla's polyfill or by rewriting the change listeners and options setters to use callbacks instead.
+
+
+## `clipboard` API
+Clipboard reading, which is due to be re-implemented in Clips Library very soon, is only available in Firefox
+
+## Sidebar
+The sidebar is only available in Firefox. For maximum compatibility in Chrome, the sidebar logic should be disabled and relevant manifest.json keys removed from the Chrome codebase
+
+
+
+
+
 # Miscellaneous differences
 
 ## Individual API differences
@@ -48,16 +82,7 @@ Fires multiple times for a single focus change on Firefox.
 
 None of these are currently used in our extension.
 
-# manifest.json differences
-Chrome does not support the following manifest.json keys:
-* `applications`
-* `developer`
-* `protocol_handlers`
-* `sidebar_action`
 
-Chrome differences in keys implementation
-* `background` - the "persistent" key is required. 
-* `version` - Chrome-compatible version formatting must be used - integers between 0 and 65535, both inclusive, separated by periods.
 
 # Firefox API elements unsupported in Chrome
 The following specific Firefox API implementations are not compatible with Chrome and should be avoided when possible
@@ -108,7 +133,7 @@ The following specific Firefox API implementations are not compatible with Chrom
 * `tabs.printPreview`
 * `tabs.toggleReaderMode`
 * `webNavigation.onCreatedNavigationTarget.windowId`
-* `webRequest.ResourceType.\*` (various resource types are not supported)
+* `webRequest.ResourceType.*` (various resource types are not supported)
 * `webRequest.StreamFilter`
 * `webRequest.filterResponseData`
 * `windows.Window.title`
