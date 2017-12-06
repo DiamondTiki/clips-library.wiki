@@ -5,10 +5,15 @@ For general information on the differences between Chrome and Firefox see: [Gene
 
 All incompatibilities stemming from the fact that Firefox APIs are promise-based and Chrome ones are callback based may be resolved using Mozilla's polyfill developed for that purpose. Otherwise messaging and storage interactions need to be re-written with callbacks.
 
-## Namespace
+# Namespace
 The extension uses the "browser.\*" namespace. Chrome compatibility may be achieved by either changing line 1 of background.js from `var api = browser;` to `var api = chrome;` or using Mozilla's polyfill. ([GitHub](https://github.com/mozilla/webextension-polyfill))
 
-## background.js 
+# manifest.json
+`sidebar_action` should be removed for the Chrome branch
+
+`background` - the "persistent" key should be present and set to `true` so it works identically in both Chrome and Firefox (Firefox does not support Chrome's event pages)
+
+# background.js 
 
 ### event listeners
 The context menu and runtime listeners currently use `sendResponse`. They should be converted to async respond using Promises. sendResponse works kind of like a callback, but not sufficiently for it to work on Chrome.
@@ -29,7 +34,10 @@ Sidebars are only available in Firefox. For maximum compatibility in Chrome, the
 ### `windows.create`
 The panel opener uses the promise-based `.catch` to log any errors in opening a panel.
 
-## selection.js
+# options.js
+Getting and setting options is promise-based in Firefox.
+
+# selection.js
 ### Event listener
 The `runtime` message listener also uses sendResponse. It should be re-written to resolve the returned promise instead, with the message.
 
@@ -38,11 +46,10 @@ The text getter function uses `window.wrappedJSObject` to access the CodeMirror 
 
 For maximum Chrome compatibility, the script should be written to inject a page script into the XML Editor page, have the page script access `window.decipher.__editor__` and message it to the content script ([MDN Article](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts#Communicating_with_the_web_page))
 
-## options.js
-Getting and setting options is promise-based in Firefox.
 
 
-## panel.js
+
+# panel.js
 
 ### Command information
 Clip command information is passed to the panel via `runtime.sendMessage` and is promise-based. Getting the extension options is also promise-based
