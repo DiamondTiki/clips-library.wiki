@@ -56,7 +56,6 @@ This is not used in our extension.
 Fires multiple times for a single focus change on Firefox.
 
 ## Minor differences
-### Injected CSS URLs
 * URLs in injected CSS files are resolved absolutely in Firefox, relatively to the CSS file in Chrome. 
 * `web_accessible_resources` resources in Firefox use a randomized UUID and not the extension ID
 * Requests in content scripts are relative to the extension in Firefox, the content page in Chrome
