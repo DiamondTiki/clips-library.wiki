@@ -21,6 +21,10 @@ The context menu and runtime listeners currently use `sendResponse`. They should
 ### `storage` API
 Firefox's storage API uses promises, while Chrome's uses callbacks.
 
+### Context menus
+The context menu API has been renamed `menus` in a divergence from the Chrome APIs. It is currently still available as `contextMenus` in Firefox, for now.
+
+Icons for submenus and items in the context menu, due to be re-implemented into the extension soon, are not compatible with Chrome. It remains to be seen whether `icons` in `contextMenus.create` would cause a problem in Chrome.
 
 ### `clipboard` API
 Clipboard reading, which is due to be re-implemented in Clips Library very soon, is only available in Firefox. There is an experimental implementation in Chrome's dev branch, so it may be possible to use there in the future.
