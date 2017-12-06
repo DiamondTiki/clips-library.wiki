@@ -5,13 +5,14 @@ There are several differences between Chrome and Firefox's implementation of Jav
 * [Browser support for MDN APIs](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Browser_support_for_JavaScript_APIs) ([archive.org](https://web.archive.org/web/*/https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Browser_support_for_JavaScript_APIs))
 * [manifest.json browser support](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json) ([archive.org](https://web.archive.org/web/*/https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json))
 
-# General API differences
-## Namespace
+# API namespaces
 Chrome uses the "chrome.\*" namespace for Javascript APIs. Firefox uses the "browser.\*" namespace, but currently also provides the "chrome.\*" namespace for _partial_ compatibility. 
 
 Firefox's "chrome.\*" namespace APIs seek to emulate Chrome's implementation. The most notable difference is that Firefox "browser.\*" event listeners use promises rather than callbacks.
 
 Mozilla has developed a polyfill for using the "browser.*" namespace in extensions running in Chrome ([GitHub](https://github.com/mozilla/webextension-polyfill)), but it has issues and doesn't add Firefox-exclusive functionality to Chrome extensions.
+
+# Miscellaneous differences
 
 ## Individual API differences
 ###  `notifications.create()`
@@ -55,4 +56,70 @@ Chrome does not support the following manifest.json keys:
 * `sidebar_action`
 
 Chrome differences in keys implementation
-* `background` - the "persistent" key is required. Since Firefox does not support event pages, "persistent" should be present with a value of `true`
+* `background` - the "persistent" key is required. 
+* `version` - Chrome-compatible version formatting must be used - integers between 0 and 65535, both inclusive, separated by periods.
+
+# Firefox API elements unsupported in Chrome
+The following specific Firefox API implementations are not compatible with Chrome and should be avoided when possible
+* `browserAction.openPopup`
+* `browsingData.RemovalOptions.hostnames`
+* `clipboard.setImageData`
+* `devtools.panels.onThemeChanged`
+* `downloads.download.incognito`
+* `extensionTypes.CSSOrigin`
+* `history.addUrl.title`
+* `history.addUrl.transition`
+* `history.addUrl.visitTime`
+* `history.onTitleChanged`
+* `management.uninstallSelf.dialogMessage`
+* `menus.ContextType.bookmark`
+* `menus.ContextType.password`
+* `menus.ContextType.tab`
+* `menus.ContextType.tools_menu`
+* `menus.OnClickData.bookmarkId`
+* `menus.OnClickData.linkText`
+* `menus.OnClickData.modifiers`
+* `menus.create.command`
+* `menus.create.command`
+* `menus.create.icons`
+* `notifications.onShown`
+* `pageAction.openPopup`
+* `privacy.network.peerConnectionEnabled`
+* `privacy.websites.firstPartyIsolate`
+* `privacy.websites.resistFingerprinting`
+* `privacy.websites.trackingProtectionMode`
+* `runtime.Port.error`
+* `runtime.getBrowserInfo`
+* `sessions.forgetClosedTab`
+* `sessions.forgetClosedWindow`
+* `sessions.getTabValue`
+* `sessions.getWindowValue`
+* `sessions.removeTabValue`
+* `sessions.removeWindowValue`
+* `sessions.setTabValue`
+* `sessions.setWindowValue`
+* `tabs.PageSettings`
+* `tabs.Tab.cookieStoreId`
+* `tabs.Tab.isArticle`
+* `tabs.Tab.isInReaderMode`
+* `tabs.Tab.lastAccessed`
+* `tabs.insertCSS.cssOrigin`
+* `tabs.print`
+* `tabs.printPreview`
+* `tabs.toggleReaderMode`
+* `webNavigation.onCreatedNavigationTarget.windowId`
+* `webRequest.ResourceType.\*` (various resource types are not supported)
+* `webRequest.StreamFilter`
+* `webRequest.filterResponseData`
+* `windows.Window.title`
+* `windows.update.titlePreface`
+
+The following APIs are specific to Firefox and not supported in Chrome
+* `browserSettings`
+* `contextualIdentities`
+* `find`
+* `pkcs11`
+* `proxy`
+* `sidebarAction`
+* `theme`
+
