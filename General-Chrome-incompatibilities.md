@@ -33,6 +33,8 @@ Chrome differences in keys implementation
 This is not used in our extension
 
 ### `proxy`
+This is not used in our extension
+
 Chrome and Firefox implementations are different and should be considered incompatible with each other.
 
 ### `tabs.executeScript()` and `tabs.insertCSS()`
