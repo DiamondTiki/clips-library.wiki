@@ -16,7 +16,7 @@ The extension uses the "browser.\*" namespace. Chrome compatibility may be achie
 # background.js 
 
 ### event listeners
-The context menu and runtime listeners currently use `sendResponse`. They should be converted to async respond using Promises. sendResponse works kind of like a callback, but not sufficiently for it to work on Chrome.
+The context menu and runtime listeners currently use `sendResponse`. They should be converted to async respond using Promises. sendResponse works kind of like a callback, but not sufficiently for it to work on Chrome. (This may be polyfill specific - [Mozilla polyfill issue](https://github.com/mozilla/webextension-polyfill/issues/16))
 
 ### `storage` API
 Firefox's storage API uses promises, while Chrome's uses callbacks.
